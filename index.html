@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тимофей — 3D Печать на заказ</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06060f;--s1:#0d0d1f;--s2:#12122a;--pu:#7c3aed;--pu2:#9f5eff;--bl:#2563eb;--cy:#06b6d4;--ne:#a855f7;--ne2:#818cf8;--tx:#f1f0ff;--mt:#6b7280;--bo:rgba(124,58,237,0.18);--green:#22c55e}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'JetBrains Mono',monospace;font-weight:300;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(124,58,237,0.012) 2px,rgba(124,58,237,0.012) 4px);pointer-events:none;z-index:9998}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,6,15,0.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--bo);padding:0 56px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.nav-mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--pu),var(--bl));display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 14px rgba(124,58,237,0.5)}
+.nav-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--tx)}
+.nav-sub{font-size:9px;color:var(--ne);letter-spacing:0.2em;text-transform:uppercase}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{color:var(--mt);text-decoration:none;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--ne2)}
+.nav-cta{background:linear-gradient(135deg,var(--pu),var(--bl))!important;color:#fff!important;padding:9px 20px;border-radius:6px;font-weight:500!important;box-shadow:0 0 18px rgba(124,58,237,0.4);transition:box-shadow .3s!important}
+.nav-cta:hover{box-shadow:0 0 32px rgba(124,58,237,0.7)!important}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:68px 56px 0;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,0.055) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.055) 1px,transparent 1px);background-size:50px 50px;animation:gridMove 18s linear infinite}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:50px 50px}}
+.orb1{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,0.11) 0%,transparent 65%);top:-150px;right:-80px;pointer-events:none}
+.orb2{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.09) 0%,transparent 65%);bottom:60px;left:80px;pointer-events:none}
+.hero-content{padding:60px 0;position:relative;z-index:2}
+.hero-status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--bo);border-radius:4px;padding:6px 14px;margin-bottom:26px;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ne2)}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:dp 2s ease-in-out infinite}
+@keyframes dp{0%,100%{opacity:.5}50%{opacity:1}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,5vw,68px);line-height:1.0;color:var(--tx);margin-bottom:8px}
+.grad{background:linear-gradient(135deg,var(--pu2),var(--ne2),var(--cy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 18px rgba(124,58,237,0.45))}
+.hero-code{font-size:11px;color:rgba(168,85,247,0.6);letter-spacing:0.1em;margin-bottom:20px}
+.hero-desc{font-size:14px;color:rgba(241,240,255,0.55);line-height:1.85;max-width:440px;margin-bottom:36px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.btn-p{background:linear-gradient(135deg,var(--pu),var(--bl));color:#fff;text-decoration:none;padding:12px 26px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:all .3s;box-shadow:0 0 22px rgba(124,58,237,0.4);font-family:'Syne',sans-serif}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(124,58,237,0.7)}
+.btn-o{background:transparent;color:var(--ne2);text-decoration:none;padding:12px 26px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border:1px solid var(--bo);transition:all .3s;font-family:'Syne',sans-serif}
+.btn-o:hover{border-color:var(--pu2);color:var(--pu2);transform:translateY(-2px)}
+.metrics{display:flex;gap:32px;padding-top:28px;border-top:1px solid var(--bo)}
+.mnum{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--pu2),var(--ne2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px}
+.mlbl{font-size:9px;color:var(--mt);letter-spacing:0.14em;text-transform:uppercase}
+.hero-visual{position:relative;z-index:2;padding:60px 0}
+.viz-wrap{display:flex;flex-direction:column;gap:14px}
+.viz-card{background:var(--s1);border:1px solid var(--bo);border-radius:12px;overflow:hidden;transition:all .4s}
+.viz-card:hover{border-color:var(--pu2);box-shadow:0 0 30px rgba(124,58,237,0.18)}
+.viz-screen{height:160px;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.viz-screen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(124,58,237,0.1) 0%,transparent 55%)}
+.ve{font-size:52px;position:relative;z-index:1;filter:drop-shadow(0 0 14px rgba(124,58,237,0.7))}
+.vh{font-size:10px;color:var(--mt);letter-spacing:.1em;position:relative;z-index:1}
+.viz-info{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.viz-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--tx)}
+.viz-sub{font-size:9px;color:var(--ne);letter-spacing:.1em}
+.viz-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vm{background:var(--s1);border:1px solid var(--bo);border-radius:12px;overflow:hidden;transition:all .3s}
+.vm:hover{border-color:var(--pu2)}
+.vm-s{height:100px;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative}
+.vm-s::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(6,182,212,0.07) 0%,transparent 55%)}
+.vm-e{font-size:34px;position:relative;z-index:1;filter:drop-shadow(0 0 10px rgba(6,182,212,0.6))}
+.vm-h{font-size:9px;color:var(--mt);letter-spacing:.08em}
+.status-box{background:rgba(124,58,237,0.06);border:1px solid var(--bo);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sb-k{font-size:9px;color:var(--mt);letter-spacing:.12em;text-transform:uppercase}
+.sb-v{font-size:11px;font-weight:500}
+section{padding:100px 56px}
+.si{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--ne);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'//';color:var(--mt)}
+.stitle{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(26px,3vw,44px);color:var(--tx);line-height:1.05;margin-bottom:12px}
+.sdesc{font-size:13px;color:rgba(241,240,255,0.5);line-height:1.85;max-width:560px}
+.featured-s{background:var(--s1)}
+.school-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.3);border-radius:6px;padding:8px 16px}
+.school-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--ne);box-shadow:0 0 6px var(--ne)}
+.school-badge-text{font-size:10px;color:var(--ne2);letter-spacing:0.14em;text-transform:uppercase}
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.pcard{background:var(--bg);border:1px solid var(--bo);border-radius:12px;overflow:hidden;transition:all .4s;position:relative}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pu),var(--cy));opacity:0;transition:opacity .4s}
+.pcard:hover{border-color:var(--pu2);box-shadow:0 0 40px rgba(124,58,237,0.15)}
+.pcard:hover::before{opacity:1}
+.pscreen{aspect-ratio:4/3;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden;border-bottom:1px solid var(--bo)}
+.pscreen::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(124,58,237,0.1) 0%,transparent 50%);pointer-events:none}
+.pe{font-size:72px;z-index:1;position:relative;filter:drop-shadow(0 0 18px rgba(124,58,237,0.7))}
+.ph{font-size:10px;color:var(--mt);letter-spacing:.1em;z-index:1;position:relative}
+.axes{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.1}
+.pbody{padding:22px}
+.pid{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ne);margin-bottom:6px}
+.pid::before{content:'OBJ_ ';color:var(--mt)}
+.pname{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--tx);margin-bottom:8px}
+.pdesc{font-size:12px;color:rgba(241,240,255,0.5);line-height:1.75;margin-bottom:16px}
+.specs{display:flex;flex-direction:column;gap:0}
+.spec{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:6px 0;border-bottom:1px solid rgba(124,58,237,0.07)}
+.spec:last-child{border-bottom:none}
+.sk{color:var(--mt)}.sv{color:var(--ne2);font-weight:500}
+.gallery-s{background:var(--bg)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.gallery-card{background:var(--s1);border:1px solid var(--bo);border-radius:10px;overflow:hidden;transition:all .3s;cursor:pointer}
+.gallery-card:hover{border-color:var(--pu2);transform:translateY(-4px);box-shadow:0 12px 36px rgba(124,58,237,0.18)}
+.gallery-img{aspect-ratio:1/1;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.gallery-img::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(124,58,237,0.08) 0%,transparent 60%)}
+.gallery-emoji{font-size:44px;position:relative;z-index:1;filter:drop-shadow(0 0 10px rgba(124,58,237,0.5))}
+.gallery-hint{font-size:9px;color:var(--mt);letter-spacing:.08em;position:relative;z-index:1}
+.gallery-card img{aspect-ratio:1/1;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.gallery-info{padding:12px 14px}
+.gallery-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.gallery-tag{font-size:10px;color:var(--ne);letter-spacing:.08em}
+.gallery-add{background:rgba(124,58,237,0.06);border:1.5px dashed rgba(124,58,237,0.25);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all .3s;min-height:200px}
+.gallery-add:hover{border-color:var(--pu2);background:rgba(124,58,237,0.1)}
+.gallery-add-icon{font-size:32px;opacity:.4;color:var(--ne2)}
+.gallery-add-text{font-size:10px;color:var(--mt);letter-spacing:.1em;text-align:center;line-height:1.6}
+.order-s{background:var(--s1)}
+.oi{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.osteps{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+.ostep{display:flex;gap:16px;align-items:flex-start;padding:16px;background:var(--bg);border:1px solid var(--bo);border-radius:8px;transition:all .3s}
+.ostep:hover{border-color:var(--pu2)}
+.onum{width:30px;height:30px;border-radius:6px;flex-shrink:0;background:linear-gradient(135deg,var(--pu),var(--bl));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:#fff;box-shadow:0 0 10px rgba(124,58,237,0.4)}
+.otitle{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.odesc{font-size:11px;color:var(--mt);line-height:1.5}
+.oform{background:var(--bg);border:1px solid var(--bo);border-radius:12px;padding:36px;position:relative;overflow:hidden}
+.oform::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pu),var(--cy),var(--bl))}
+.ftitle{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--tx);margin-bottom:4px}
+.fsub{font-size:10px;color:var(--mt);margin-bottom:28px;letter-spacing:.08em}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ne);margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--s1);border:1px solid var(--bo);border-radius:6px;padding:11px 14px;color:var(--tx);font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;transition:all .3s;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--pu2);box-shadow:0 0 0 2px rgba(124,58,237,0.15)}
+.fg textarea{height:80px;resize:none}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsub2{width:100%;background:linear-gradient(135deg,var(--pu),var(--bl));color:#fff;border:none;padding:13px;border-radius:6px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;box-shadow:0 0 22px rgba(124,58,237,0.4);margin-top:4px}
+.fsub2:hover{box-shadow:0 0 40px rgba(124,58,237,0.7);transform:translateY(-1px)}
+.fnote{font-size:10px;color:var(--mt);text-align:center;margin-top:12px;letter-spacing:.06em}
+.about-s{background:var(--bg)}
+.about-in{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.terminal{background:var(--s1);border:1px solid var(--bo);border-radius:12px;overflow:hidden}
+.tbar{background:var(--s2);padding:10px 12px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--bo)}
+.td{width:9px;height:9px;border-radius:50%}.tr{background:#ef4444}.ty{background:#f59e0b}.tg{background:#22c55e}
+.ttitle{font-size:9px;color:var(--mt);margin-left:auto;letter-spacing:.1em}
+.tbody{padding:20px;display:flex;flex-direction:column;gap:8px}
+.tline{font-size:12px;line-height:1.5}
+.tp{color:var(--pu2)}.tc{color:var(--cy)}.to{color:rgba(241,240,255,0.55);padding-left:14px;display:block;margin-top:2px}
+.tv{color:var(--ne2)}.tgreen{color:var(--green)}
+.tcur{display:inline-block;width:7px;height:12px;background:var(--pu2);vertical-align:middle;animation:bl 1s step-end infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+.adesc{font-size:13px;color:rgba(241,240,255,0.55);line-height:1.85;margin-bottom:14px}
+.aquote{border-left:2px solid var(--pu2);padding-left:18px;margin:20px 0;box-shadow:-3px 0 12px rgba(124,58,237,0.2)}
+.aquote p{font-family:'Syne',sans-serif;font-size:15px;color:rgba(241,240,255,0.8);line-height:1.5}
+.atags{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
+.atag{background:rgba(124,58,237,0.1);border:1px solid var(--bo);color:var(--ne2);font-size:10px;letter-spacing:.1em;padding:5px 12px;border-radius:4px}
+.contact-s{background:var(--s1)}
+.con-in{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1100px;margin:0 auto}
+.concard{background:var(--bg);border:1px solid var(--bo);border-radius:12px;padding:28px}
+.concard h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--tx);margin-bottom:20px}
+.conrow{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.conicon{width:36px;height:36px;background:rgba(124,58,237,0.1);border:1px solid var(--bo);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.conlbl{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ne);margin-bottom:2px}
+.conval{font-size:13px;color:var(--tx)}
+.conval a{color:var(--ne2);text-decoration:none}
+.conval a:hover{color:var(--pu2)}
+.igcard{background:linear-gradient(135deg,rgba(131,58,180,0.12),rgba(253,29,29,0.05));border:1px solid rgba(131,58,180,0.25);border-radius:12px;padding:28px;text-align:center}
+.igicon{font-size:44px;margin-bottom:12px;display:block}
+.igcard h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--tx);margin-bottom:6px}
+.igcard p{font-size:12px;color:var(--mt);margin-bottom:18px;line-height:1.6}
+.btn-ig{display:inline-block;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;text-decoration:none;padding:11px 24px;border-radius:24px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;transition:all .3s;box-shadow:0 4px 18px rgba(131,58,180,0.35)}
+.btn-ig:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(131,58,180,0.5)}
+footer{background:var(--bg);border-top:1px solid var(--bo);padding:28px 56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.fl{display:flex;align-items:center;gap:10px}
+.flmark{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--pu),var(--bl));display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 0 10px rgba(124,58,237,0.4)}
+.flname{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--tx)}
+footer p{font-size:10px;color:var(--mt);letter-spacing:.08em}
+@media(max-width:900px){nav{padding:0 20px}.nav-links{display:none}section{padding:72px 20px}.hero{grid-template-columns:1fr;padding:100px 20px 60px}.hero-visual{display:none}.featured-grid,.oi,.about-in,.con-in{grid-template-columns:1fr;gap:32px}.gallery-grid{grid-template-columns:1fr 1fr}footer{padding:24px 20px;flex-direction:column;text-align:center}.frow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-mark">🖨</div>
+    <div><div class="nav-name">ТИМОФЕЙ</div><div class="nav-sub">3D Печать на заказ</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#featured">Для школы</a></li>
+    <li><a href="#gallery">Работы</a></li>
+    <li><a href="#order">Заказать</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#order" class="nav-cta">▸ Заказать</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div><div class="orb1"></div><div class="orb2"></div>
+  <div class="hero-content">
+    <div class="hero-status"><div class="sdot"></div>Принимаю заказы · Батуми · 2026</div>
+    <h1>Печатаю<br><span class="grad">все что угодно</span></h1>
+    <div class="hero-code">// Идея → Модель → Принтер → Готово</div>
+    <p class="hero-desc">Принимаю заказы на 3D печать. Фигурки, брелоки, значки, детали, сувениры — любые идеи. <br>
+      Пиши, обсудим.</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-p">▸ Оставить заказ</a>
+      <a href="#gallery" class="btn-o">Смотреть работы</a>
+    </div>
+    <div class="metrics">
+      <div><div class="mnum">3D</div><div class="mlbl">Печать</div></div>
+      <div><div class="mnum">∞</div><div class="mlbl">Идей</div></div>
+      <div><div class="mnum">24h</div><div class="mlbl">Ответ</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="viz-wrap">
+      <div class="viz-card">
+        <div class="viz-screen"><div class="ve">🖨️</div><div class="vh">Принтер работает</div></div>
+        <div class="viz-info"><div><div class="viz-name">3D Печать на заказ</div><div class="viz-sub">// PLA · Любые проекты</div></div></div>
+      </div>
+      <div class="viz-row">
+        <div class="vm">
+          <div class="vm-s"><div class="vm-e">📐</div><div class="vm-h">Линейка школы</div></div>
+          <div class="viz-info" style="padding:10px 14px"><div class="viz-name" style="font-size:11px">IntellectumSchool</div></div>
+        </div>
+        <div class="status-box">
+          <div><div class="sb-k">Материал</div><div class="sb-v" style="color:var(--cy)">1</div></div>
+          <div><div class="sb-k">Метод</div><div class="sb-v" style="color:var(--ne2)">1</div></div>
+          <div><div class="sb-k">Статус</div><div class="sb-v" style="color:var(--green);display:flex;align-items:center;gap:6px"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);display:inline-block"></span>Принимаю заказы</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-s" id="gallery">
+  <div class="si">
+    <div class="eyebrow">Работы</div>
+    <h2 class="stitle">Что я <span class="grad">печатаю</span></h2>
+    <p class="sdesc">Принимаю любые заказы. Есть идея — пиши, сделаем.</p>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="media/kupata.jpg" alt="Фигурки и статуэтки">
+        </div>
+        <div class="gallery-info"><div class="gallery-name">Фигурки и статуэтки</div><div class="gallery-tag">// на заказ</div></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="media/utochki.jpg" alt="Детали и запчасти">
+        </div>
+        <div class="gallery-info"><div class="gallery-name">Приятные мелочи</div><div class="gallery-tag">// точная печать</div></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="media/pirosmani.jpg" alt="Игровые предметы">
+        </div>
+        <div class="gallery-info"><div class="gallery-name">Сувениры</div><div class="gallery-tag">// хобби</div></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="media/hinkali.jpg" alt="Кубки и награды">
+        </div>
+        <div class="gallery-info"><div class="gallery-name">Батуми</div><div class="gallery-tag">// сувениры</div></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="media/tim.jpg" alt="Украшения">
+        </div>
+        <div class="gallery-info"><div class="gallery-name">В процессе любимой работы</div><div class="gallery-tag">// мои заказы</div></div>
+      </div>
+      <div class="gallery-add">
+        <div class="gallery-add-icon" style="font-size:32px;color:var(--ne2);opacity:.4">＋</div>
+        <div class="gallery-add-text">Скоро новые работы</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOL COLLAB -->
+<section class="featured-s" id="featured">
+  <div class="si">
+    <div class="school-badge"><div class="school-badge-dot"></div><div class="school-badge-text">Коллаборация · IntellectumSchool</div></div>
+    <div class="eyebrow">Специальный проект</div>
+    <h2 class="stitle">Два продукта<br><span class="grad">для школы</span></h2>
+    <p class="sdesc">Разработал линейку и брелок с логотипом IntellectumSchool — от 3D модели до готового изделия.</p>
+    <div class="featured-grid">
+      <div class="pcard">
+        <div class="pscreen">
+          <div class="pe"></div><div class="ph"></div>
+          <img src="media/ruler.png" alt="Линейка" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <svg class="axes" viewBox="0 0 400 300" fill="none"><line x1="0" y1="150" x2="400" y2="150" stroke="#7c3aed" stroke-width="0.6"/><line x1="200" y1="0" x2="200" y2="300" stroke="#7c3aed" stroke-width="0.6"/><circle cx="200" cy="150" r="50" stroke="#7c3aed" stroke-width="0.5"/></svg>
+        </div>
+        <div class="pbody">
+          <div class="pid">001_LINEIKA</div>
+          <div class="pname">Школьная линейка</div>
+          <div class="pdesc">С логотипом IntellectumSchool. Четкие деления, объемный логотип на корпусе.</div>
+          <div class="specs">
+            <div class="spec"><span class="sk">Инструмент</span><span class="sv">TinkerCAD</span></div>
+            <div class="spec"><span class="sk">Материал</span><span class="sv">PLA пластик</span></div>
+            <div class="spec"><span class="sk">Для</span><span class="sv">IntellectumSchool</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pscreen">
+          <div class="pe"></div><div class="ph"></div>
+          <img src="media/int.png" alt="Брелок" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+          <svg class="axes" viewBox="0 0 400 300" fill="none"><circle cx="200" cy="150" r="35" stroke="#06b6d4" stroke-width="0.6"/><circle cx="200" cy="150" r="75" stroke="#06b6d4" stroke-width="0.4"/><line x1="0" y1="150" x2="400" y2="150" stroke="#06b6d4" stroke-width="0.3"/></svg>
+        </div>
+        <div class="pbody">
+          <div class="pid">002_BRELOK</div>
+          <div class="pname">Брелок с логотипом</div>
+          <div class="pdesc">Объемный логотип IntellectumSchool. Прочный, с кольцом для ключей в комплекте.</div>
+          <div class="specs">
+            <div class="spec"><span class="sk">Инструмент</span><span class="sv">TinkerCAD</span></div>
+            <div class="spec"><span class="sk">Материал</span><span class="sv">PLA пластик</span></div>
+            <div class="spec"><span class="sk">Комплект</span><span class="sv">+ кольцо</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-s" id="order">
+  <div class="si">
+    <div class="oi">
+      <div>
+        <div class="eyebrow">Заказать</div>
+        <h2 class="stitle">Оформить <span class="grad">заказ</span></h2>
+        <p class="sdesc">Напиши что нужно — обсудим и сделаю.</p>
+        <div class="osteps">
+          <div class="ostep"><div class="onum">01</div><div><div class="otitle">Заполни форму или напиши в Instagram</div><div class="odesc">Опиши идею — что нужно напечатать.</div></div></div>
+          <div class="ostep"><div class="onum">02</div><div><div class="otitle">Обсудим детали</div><div class="odesc">Размер, цвет, материал, стоимость и сроки.</div></div></div>
+          <div class="ostep"><div class="onum">03</div><div><div class="otitle">Получи готовое изделие</div><div class="odesc">Передам лично или договоримся о доставке.</div></div></div>
+        </div>
+      </div>
+      <div class="oform">
+        <div class="ftitle">Форма заказа</div>
+        <div class="fsub">// 3D print request · Батуми</div>
+        <div class="fg"><label>Имя</label><input type="text" placeholder="Как тебя зовут?"></div>
+        <div class="fg"><label>WhatsApp номер</label><input type="tel" placeholder="+995 XXX XXX XXX"></div>
+        <div class="fg"><label>Telegram или Instagram</label><input type="text" placeholder="@username"></div>
+        <div class="fg"><label>Что напечатать?</label>
+          <select>
+            <option>📐 Линейка (IntellectumSchool)</option>
+            <option>🔑 Брелок (IntellectumSchool)</option>
+            <option>🦖 Фигурка / статуэтка</option>
+            <option>⚙️ Деталь / запчасть</option>
+            <option>🎮 Игровой предмет</option>
+            <option>💍 Украшение / аксессуар</option>
+            <option>✨ Своя идея (опишу ниже)</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Количество</label><select><option>1 шт</option><option>2 шт</option><option>3–5 шт</option><option>5+ шт</option></select></div>
+          <div class="fg"><label>Цвет</label><select><option>Белый</option><option>Чёрный</option><option>Синий</option><option>Фиолетовый</option><option>Красный</option><option>На выбор</option></select></div>
+        </div>
+        <div class="fg"><label>Опиши идею</label><textarea placeholder="// размер, форма, особые детали..."></textarea></div>
+        <button class="fsub2">▸ Отправить заказ</button>
+        <div class="fnote">Или напиши напрямую в Instagram</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-s" id="about">
+  <div class="si">
+    <div class="about-in">
+      <div class="terminal">
+        <div class="tbar"><div class="td tr"></div><div class="td ty"></div><div class="td tg"></div><div class="ttitle">timofey.sh</div></div>
+        <div class="tbody">
+          <div class="tline"><span class="tp">$ </span><span class="tc">whoami</span></div>
+          <div class="tline"><span class="to">name: <span class="tv">"Тимофей"</span></span></div>
+          <div class="tline"><span class="to">city: <span class="tv">"Батуми"</span></span></div>
+          <div class="tline"><span class="to">skill: <span class="tv">"3D Print · TinkerCAD"</span></span></div>
+          <div class="tline"><span class="to">collab: <span class="tv">"IntellectumSchool"</span></span></div>
+          <div class="tline"><span class="to">orders: <span class="tgreen">"open ✓"</span></span></div>
+          <div class="tline"><span class="tp">$ </span><span class="tcur"></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Обо мне</div>
+        <h2 class="stitle">Привет,<br>я <span class="grad">Тимофей</span></h2>
+        <p class="adesc">Занимаюсь 3D моделированием и печатью. Делаю фигурки, брелоки, детали — все что можно придумать и напечатать.</p>
+        <p class="adesc">Один из моих проектов — коллаборация с IntellectumSchool: создал линейку и брелок с логотипом школы.</p>
+        <div class="aquote"><p>«Нарисовал на экране — держишь в руках.»</p></div>
+        <div class="atags"><div class="atag">TinkerCAD</div><div class="atag">3D Print</div><div class="atag">FDM</div><div class="atag">PLA</div><div class="atag">Батуми</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contact-s" id="contacts">
+  <div class="si">
+    <div class="eyebrow">Контакты</div>
+    <h2 class="stitle" style="margin-bottom:32px">Написать <span class="grad">мне</span></h2>
+    <div class="con-in">
+      <div class="concard">
+        <h3>// Связаться</h3>
+        <div class="conrow"><div class="conicon">💬</div><div><div class="conlbl">WhatsApp</div><div class="conval"><a href="https://wa.me/995557754264" target="_blank">мой whatsApp</a></div></div></div>
+        <div class="conrow"><div class="conicon">📸</div><div><div class="conlbl">Instagram</div><div class="conval"><a href="https://www.instagram.com/print3d.tim?igsh=c3I4cWxqaXd6bTlt" target="_blank">print3d.tim</a></div></div></div>
+        <div class="conrow"><div class="conicon">📍</div><div><div class="conlbl">Город</div><div class="conval">Батуми, Грузия</div></div></div>
+        <div class="conrow"><div class="conicon">⚡</div><div><div class="conlbl">Ответ</div><div class="conval">В течение 24 часов</div></div></div>
+      </div>
+      <div class="igcard">
+        <span class="igicon">📸</span>
+        <h3>Instagram</h3>
+        <p>Показываю процесс печати и готовые работы. Пишите в директ — принимаю заказы.</p>
+        <a href="https://www.instagram.com/print3d.tim?igsh=c3I4cWxqaXd6bTlt" target="_blank" class="btn-ig">▸ Открыть Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl"><div class="flmark">🖨</div><div class="flname">ТИМОФЕЙ · 3D PRINT</div></div>
+  <p>Батуми · 2026</p>
+</footer>
+
+<script>
+  document.querySelector('.fsub2').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const name = document.querySelector('input[placeholder="Как тебя зовут?"]').value;
+    const phone = document.querySelector('input[placeholder="+995 XXX XXX XXX"]').value;
+    const contact = document.querySelector('input[placeholder="@username"]').value;
+    const productSelect = document.querySelectorAll('select')[0];
+    const quantitySelect = document.querySelectorAll('select')[1];
+    const colorSelect = document.querySelectorAll('select')[2];
+    
+    const product = productSelect.value;
+    const quantity = quantitySelect.value;
+    const color = colorSelect.value;
+    const description = document.querySelector('textarea').value;
+    
+    if (!name || !phone || !product) {
+      alert('Пожалуйста, заполни: Имя, WhatsApp номер и выбери товар');
+      return;
+    }
+    
+    const message = `Привет! Новый заказ на 3D печать:\n\n📋 Имя: ${name}\n☎️ WhatsApp: ${phone}\n📱 Контакт: ${contact}\n\n🎯 Товар: ${product}\n📦 Количество: ${quantity}\n🎨 Цвет: ${color}\n\n✍️ Описание: ${description || 'Нет'}\n\nОжидаю вашего ответа!`;
+    
+    const timofeyPhone = '995557754264';
+    const whatsappUrl = `https://wa.me/${timofeyPhone}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  });
+</script>
+
+</body>
+</html>
